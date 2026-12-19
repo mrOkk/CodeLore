@@ -1,0 +1,33 @@
+[package]
+name = "codelore"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+
+[dependencies]
+eframe = { version = "=0.38.1", default-features = false, features = ["glow", "default_fonts", "system_fonts", "clipboard", "accesskit"] }
+egui_dock = { version = "=0.23.0", features = ["serde"] }
+egui_extras = { version = "=0.38.1", default-features = false }
+crossbeam-channel = "0.5"
+notify = "9"
+directories = "6"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+ron = "0.12"
+tempfile = "3"
+thiserror = "2"
+sha2 = "0.10"
+getrandom = "0.4"
+rfd = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_System_ProcessStatus"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = "debuginfo"
+
+[[bench]]
+name = "scenarios"
+harness = false
